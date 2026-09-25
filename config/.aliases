@@ -8,7 +8,9 @@ alias lsvim='ls -al $(which nvim)'
 alias pdd='dirs -v'
 alias pd='pushd'
 alias peaclock='peaclock --config-dir ~/.config/peaclock'
-if [ -n "$WAYLAND_DISPLAY" ]; then
+if command -v clip.exe >/dev/null 2>&1; then
+  alias pwdc='pwd | clip.exe'
+elif [ -n "$WAYLAND_DISPLAY" ] && command -v wl-copy >/dev/null 2>&1; then
   alias pwdc='pwd | wl-copy'
 else
   alias pwdc='pwd | xclip'
