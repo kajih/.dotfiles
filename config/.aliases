@@ -8,7 +8,11 @@ alias lsvim='ls -al $(which nvim)'
 alias pdd='dirs -v'
 alias pd='pushd'
 alias peaclock='peaclock --config-dir ~/.config/peaclock'
-alias pwdc='pwd | xclip'
+if [ -n "$WAYLAND_DISPLAY" ]; then
+  alias pwdc='pwd | wl-copy'
+else
+  alias pwdc='pwd | xclip'
+fi
 alias vim=nvim
 alias vimu='nvim -u NONE'
 alias gctags='ctags --recurse=yes --exclude=.git --exclude=BUILD --exclude=.svn --exclude=vendor/* --exclude=node_modules/* --exclude=db/* --exclude=log/*'

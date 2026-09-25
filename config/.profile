@@ -9,14 +9,10 @@
 #umask 022
 
 #Use en_GB because date/time is better
-export LC_ALL=en_GB.UTF-8
 export LANG=en_GB.UTF-8
 export LANGUAGE=en
 
 export EDITOR=nvim
-
-export TERM=xterm-256color
-export KEYTIMEOUT=1 # ZSH VI Mode
 
 # if command -v wsl.exe >/dev/null 2>&1; then
 #   export WSL_VERSION=$(wsl.exe -l -v | grep -a '[*]' | sed 's/[^0-9]*//g')
@@ -52,15 +48,6 @@ if [ -d "$HOME/.local/bin" ] ; then
   PATH="$HOME/.local/bin:$PATH"
 fi
 
-if [ -f "$HOME/.aliases" ] ; then
-  . $HOME/.aliases
-fi
-
-# Aliases not shared on git
-if [ -f "$HOME/.aliases.local" ] ; then
-  . $HOME/.aliases.local
-fi
-
 if [ -d "/usr/local/go" ] ; then
   PATH="$PATH:/usr/local/go/bin"
 fi
@@ -71,8 +58,8 @@ fi
 
 # set PATH so it includes user's private go if it exists
 if [ -d "$HOME/go" ] ; then
-  GOPATH="$HOME/go"
-  GOBIN="$HOME/go/bin"
+  export GOPATH="$HOME/go"
+  export GOBIN="$HOME/go/bin"
   PATH="$PATH:$GOBIN"
 fi
 
@@ -83,8 +70,16 @@ if [ -d "$HOME/.bun" ] ; then
   export PATH="$BUN_INSTALL/bin:$PATH"
 fi
 
+if [ -d "$HOME/.local/share/JetBrains/Toolbox/scripts" ] ; then
+  PATH="$PATH:$HOME/.local/share/JetBrains/Toolbox/scripts"
+fi
+
 [ -s "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
 [ -s "$HOME/.local/bin/env" ] && . "$HOME/.local/bin/env"
-[ -d "$HOME/.venv" ] && . "$HOME/.venv/bin/activate" 
+# Put the default venv on PATH without sourcing activate (not POSIX sh safe)
+if [ -d "$HOME/.venv/bin" ] ; then
+  export VIRTUAL_ENV="$HOME/.venv"
+  PATH="$VIRTUAL_ENV/bin:$PATH"
+fi
 
 
