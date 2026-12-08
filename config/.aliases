@@ -1,3 +1,4 @@
+alias ll='ls -al'
 alias aaa='figlet -w 120 Arrange, Act, Assert'
 alias aptlog='tail -n 30 /var/log/apt/history.log'
 alias cat='bat'
@@ -8,6 +9,7 @@ alias lsvim='ls -al $(which nvim)'
 alias pdd='dirs -v'
 alias pd='pushd'
 alias peaclock='peaclock --config-dir ~/.config/peaclock'
+
 if command -v clip.exe >/dev/null 2>&1; then
   alias pwdc='pwd | clip.exe'
 elif [ -n "$WAYLAND_DISPLAY" ] && command -v wl-copy >/dev/null 2>&1; then
@@ -15,6 +17,8 @@ elif [ -n "$WAYLAND_DISPLAY" ] && command -v wl-copy >/dev/null 2>&1; then
 else
   alias pwdc='pwd | xclip'
 fi
+
 alias vim=nvim
 alias vimu='nvim -u NONE'
 alias gctags='ctags --recurse=yes --exclude=.git --exclude=BUILD --exclude=.svn --exclude=vendor/* --exclude=node_modules/* --exclude=db/* --exclude=log/*'
+

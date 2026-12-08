@@ -24,6 +24,7 @@ if [[ -h ~/.config ]] ; then
 fi
 
 [[ ! -d ~/.config ]] && mkdir ~/.config
+[[ ! -d ~/.config/atuin ]] && rm -rf ~/.config/atuin
 
 stow -t ~/ -S config
 
