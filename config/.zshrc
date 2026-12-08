@@ -14,23 +14,23 @@ setopt autocd extendedglob notify
 bindkey -v
 bindkey -M viins '^[^?' backward-kill-word
 
-source "${HOME}/.zgen/zgen.zsh"
+source "${HOME}/.zgenom/zgenom.zsh"
 
-# if the init scipt doesn't exist
-if ! zgen saved; then
-  echo "Creating a zgen save"
-  zgen oh-my-zsh
+# if the init script doesn't exist
+if ! zgenom saved; then
+  echo "Creating a zgenom save"
+  zgenom ohmyzsh
 
   # plugins
-  # zgen load jeffreytse/zsh-vi-mode
-  zgen oh-my-zsh plugins/vi-mode
-  zgen oh-my-zsh plugins/aliases
-  zgen load chrissicool/zsh-256color
-  zgen load zsh-users/zsh-autosuggestions # theme zgen oh-my-zsh themes/arrow
-  zgen load zsh-users/zsh-syntax-highlighting # keep last, wraps other widgets
+  # zgenom load jeffreytse/zsh-vi-mode
+  zgenom ohmyzsh plugins/vi-mode
+  zgenom ohmyzsh plugins/aliases
+  zgenom load chrissicool/zsh-256color
+  zgenom load zsh-users/zsh-autosuggestions # theme zgenom ohmyzsh themes/arrow
+  zgenom load zsh-users/zsh-syntax-highlighting # keep last, wraps other widgets
 
   # save all to init script
-  zgen save
+  zgenom save
 fi
 
 if [[ -d $HOME/.local/share/pnpm ]] ; then

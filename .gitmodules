@@ -1,9 +1,9 @@
 [submodule "config/.config/nvim"]
 	path = config/.config/nvim
 	url = git@github.com:kajih/nvim.git
-[submodule "config/.zgen"]
-	path = config/.zgen
-	url = https://github.com/tarjoilija/zgen.git
 [submodule "config/.config/tmux/plugins/tpm"]
 	path = config/.config/tmux/plugins/tpm
 	url = https://git::@github.com/tmux-plugins/tpm
+[submodule "config/.zgenom"]
+	path = config/.zgenom
+	url = https://github.com/jandamm/zgenom.git
