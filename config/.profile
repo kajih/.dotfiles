@@ -83,3 +83,5 @@ if [ -d "$HOME/.venv/bin" ] ; then
 fi
 
 
+
+. "$HOME/.atuin/bin/env"

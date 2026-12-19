@@ -134,3 +134,8 @@ fi
 [ -x "$HOME/.local/bin/mise" ] && eval "$("$HOME/.local/bin/mise" activate bash)"
 
 
+. "$HOME/.cargo/env"
+
+. "$HOME/.atuin/bin/env"
+
+eval "$(atuin init bash)"
