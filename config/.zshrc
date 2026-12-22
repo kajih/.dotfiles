@@ -43,9 +43,12 @@ if [[ -d $HOME/.wasmtime ]] ; then
   export PATH="$WASMTIME_HOME/bin:$PATH"
 fi
 
-if [[ -s $HOME/.atuin/bin/env ]]; then
-  source $HOME/.atuin/bin/env
-  eval "$(atuin init zsh)"
+if [[ -f "$HOME/.atuin/bin/env" ]]; then
+    source "$HOME/.atuin/bin/env"
+fi
+
+if command -v atuin >/dev/null 2>&1; then
+    eval "$(atuin init zsh)"
 fi
 
 (( $+commands[starship] )) && eval "$(starship init zsh)"

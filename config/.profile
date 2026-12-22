@@ -82,6 +82,3 @@ if [ -d "$HOME/.venv/bin" ] ; then
   PATH="$VIRTUAL_ENV/bin:$PATH"
 fi
 
-
-
-. "$HOME/.atuin/bin/env"
